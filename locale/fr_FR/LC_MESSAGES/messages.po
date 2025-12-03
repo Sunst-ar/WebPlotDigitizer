@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2025-08-25 23:01-0700\n"
+"POT-Creation-Date: 2025-11-27 21:07+0800\n"
 "PO-Revision-Date: 2017-11-01 23:56-0500\n"
 "Last-Translator: \n"
 "Language: fr_FR\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.11.0\n"
+"Generated-By: Babel 2.14.0\n"
 
 #: templates/_base.html:26
 msgid "Web based tool to extract numerical data from plots and graph images."
@@ -64,13 +64,9 @@ msgstr ""
 msgid "About WebPlotDigitizer"
 msgstr ""
 
-#: templates/_menubar.html:40 templates/_menubar.html:42
+#: templates/_menubar.html:40 templates/_menubar.html:44
 #: templates/_sidebars.html:223
 msgid "User Manual"
-msgstr ""
-
-#: templates/_menubar.html:43
-msgid "Report Issues"
 msgstr ""
 
 #: templates/_navbar.html:27
@@ -81,7 +77,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: templates/_navbar.html:29 templates/_popups.html:379
+#: templates/_navbar.html:29 templates/_popups.html:389
 msgid "Page Labels"
 msgstr ""
 
@@ -95,14 +91,14 @@ msgstr ""
 
 #: templates/_popups.html:43 templates/_popups.html:77
 #: templates/_popups.html:88 templates/_popups.html:96
-#: templates/_popups.html:205 templates/_popups.html:219
-#: templates/_popups.html:275 templates/_popups.html:288
-#: templates/_popups.html:302 templates/_popups.html:317
-#: templates/_popups.html:329 templates/_popups.html:340
-#: templates/_popups.html:350 templates/_popups.html:361
-#: templates/_popups.html:393 templates/_popups.html:443
-#: templates/_popups.html:514 templates/_popups.html:530
-#: templates/_popups.html:555 templates/_strings.html:95
+#: templates/_popups.html:199 templates/_popups.html:219
+#: templates/_popups.html:285 templates/_popups.html:298
+#: templates/_popups.html:312 templates/_popups.html:327
+#: templates/_popups.html:339 templates/_popups.html:350
+#: templates/_popups.html:360 templates/_popups.html:371
+#: templates/_popups.html:403 templates/_popups.html:453
+#: templates/_popups.html:524 templates/_popups.html:540
+#: templates/_popups.html:565 templates/_strings.html:95
 msgid "Cancel"
 msgstr ""
 
@@ -152,7 +148,7 @@ msgstr ""
 msgid "WebPlotDigitizer repository"
 msgstr ""
 
-#: templates/_popups.html:88 templates/_popups.html:528
+#: templates/_popups.html:88 templates/_popups.html:538
 #: templates/_sidebars.html:80
 msgid "Run"
 msgstr ""
@@ -165,9 +161,9 @@ msgstr ""
 msgid "Capture"
 msgstr ""
 
-#: templates/_popups.html:105 templates/_popups.html:274
-#: templates/_popups.html:287 templates/_popups.html:301
-#: templates/_popups.html:373 templates/_popups.html:540
+#: templates/_popups.html:105 templates/_popups.html:284
+#: templates/_popups.html:297 templates/_popups.html:311
+#: templates/_popups.html:383 templates/_popups.html:550
 #: templates/_strings.html:94
 msgid "OK"
 msgstr ""
@@ -189,7 +185,7 @@ msgstr ""
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: templates/_popups.html:134 templates/_popups.html:327
+#: templates/_popups.html:134 templates/_popups.html:337
 msgid "Download .CSV"
 msgstr ""
 
@@ -197,8 +193,8 @@ msgstr ""
 msgid "Graph in Plotly*"
 msgstr ""
 
-#: templates/_popups.html:136 templates/_popups.html:192
-#: templates/_popups.html:264
+#: templates/_popups.html:136 templates/_popups.html:186
+#: templates/_popups.html:274
 msgid "Close"
 msgstr ""
 
@@ -274,11 +270,11 @@ msgstr ""
 msgid "WebPlotDigitizer - Extract Data From Charts"
 msgstr ""
 
-#: templates/_popups.html:197
+#: templates/_popups.html:191
 msgid "Export JSON or Project File"
 msgstr ""
 
-#: templates/_popups.html:198
+#: templates/_popups.html:192
 msgid ""
 "Export a JSON file containing the axes calibrations, digitized data and "
 "measurements. This JSON file can be loaded to resume work at a later "
@@ -286,12 +282,24 @@ msgid ""
 " JSON and also the image in a single TAR file."
 msgstr ""
 
-#: templates/_popups.html:203
+#: templates/_popups.html:197
 msgid "Download JSON"
 msgstr ""
 
-#: templates/_popups.html:204
+#: templates/_popups.html:198
 msgid "Download Project File (.tar)"
+msgstr ""
+
+#: templates/_popups.html:202
+msgid "Server Project ID"
+msgstr ""
+
+#: templates/_popups.html:203 templates/_popups.html:224
+msgid "Enter project ID"
+msgstr ""
+
+#: templates/_popups.html:206
+msgid "Save Project To Server"
 msgstr ""
 
 #: templates/_popups.html:211 templates/_strings.html:23
@@ -314,190 +322,202 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: templates/_popups.html:225
+#: templates/_popups.html:222
+msgid "Or load directly from the server:"
+msgstr ""
+
+#: templates/_popups.html:227
+msgid "Refresh List"
+msgstr ""
+
+#: templates/_popups.html:228
+msgid "Load From Server"
+msgstr ""
+
+#: templates/_popups.html:235
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: templates/_popups.html:226
+#: templates/_popups.html:236
 msgid ""
 "Click to select a data point. The following keys can then be used to "
 "adjust the position"
 msgstr ""
 
-#: templates/_popups.html:230
+#: templates/_popups.html:240
 msgid "Cursor (Arrows)"
 msgstr ""
 
-#: templates/_popups.html:231
+#: templates/_popups.html:241
 msgid "Move up/down/right/left"
 msgstr ""
 
-#: templates/_popups.html:234
+#: templates/_popups.html:244
 msgid "Shift + Cursor"
 msgstr ""
 
-#: templates/_popups.html:235
+#: templates/_popups.html:245
 msgid "Faster rate of movement"
 msgstr ""
 
-#: templates/_popups.html:239
+#: templates/_popups.html:249
 msgid "Select next point"
 msgstr ""
 
-#: templates/_popups.html:243
+#: templates/_popups.html:253
 msgid "Select previous point"
 msgstr ""
 
-#: templates/_popups.html:246
+#: templates/_popups.html:256
 msgid "Del/Backspace"
 msgstr ""
 
-#: templates/_popups.html:247
+#: templates/_popups.html:257
 msgid "Delete point"
 msgstr ""
 
-#: templates/_popups.html:251
+#: templates/_popups.html:261
 msgid "Edit label (Bar Chart)"
 msgstr ""
 
-#: templates/_popups.html:256
+#: templates/_popups.html:266
 msgid "Override value (When adjusting "
 msgstr ""
 
-#: templates/_popups.html:258
+#: templates/_popups.html:268
 msgid "non-Bar Chart points"
 msgstr ""
 
-#: templates/_popups.html:269
+#: templates/_popups.html:279
 msgid "Edit Label"
 msgstr ""
 
-#: templates/_popups.html:271
+#: templates/_popups.html:281
 msgid "Label"
 msgstr ""
 
-#: templates/_popups.html:271
+#: templates/_popups.html:281
 msgid "Data Point"
 msgstr ""
 
-#: templates/_popups.html:281
+#: templates/_popups.html:291
 msgid "Override Point Values"
 msgstr ""
 
-#: templates/_popups.html:289 templates/_sidebars.html:178
+#: templates/_popups.html:299 templates/_sidebars.html:178
 msgid "Clear"
 msgstr ""
 
-#: templates/_popups.html:295
+#: templates/_popups.html:305
 msgid "Perspective Transformation"
 msgstr ""
 
-#: templates/_popups.html:298
+#: templates/_popups.html:308
 msgid "Click on four corners of the region to be transformed as shown."
 msgstr ""
 
-#: templates/_popups.html:308
+#: templates/_popups.html:318
 msgid "Edit Existing Calibration?"
 msgstr ""
 
-#: templates/_popups.html:310
+#: templates/_popups.html:320
 msgid "Do you wish to tweak existing axes calibration or select a new axes type?"
 msgstr ""
 
-#: templates/_popups.html:313
+#: templates/_popups.html:323
 msgid "Edit Calibration"
 msgstr ""
 
-#: templates/_popups.html:315
+#: templates/_popups.html:325
 msgid "Change Axes Type"
 msgstr ""
 
-#: templates/_popups.html:323
+#: templates/_popups.html:333
 msgid "Export All Datasets"
 msgstr ""
 
-#: templates/_popups.html:324
+#: templates/_popups.html:334
 msgid "Export data from all datasets"
 msgstr ""
 
-#: templates/_popups.html:328
+#: templates/_popups.html:338
 msgid "Export to Plotly"
 msgstr ""
 
-#: templates/_popups.html:335 templates/_tree.html:54
+#: templates/_popups.html:345 templates/_tree.html:54
 msgid "Add Dataset"
 msgstr ""
 
-#: templates/_popups.html:336 templates/_popups.html:348
-#: templates/_popups.html:359
+#: templates/_popups.html:346 templates/_popups.html:358
+#: templates/_popups.html:369
 msgid "Name"
 msgstr ""
 
-#: templates/_popups.html:336
+#: templates/_popups.html:346
 msgid "Add Single Dataset"
 msgstr ""
 
-#: templates/_popups.html:338
+#: templates/_popups.html:348
 msgid "Count"
 msgstr ""
 
-#: templates/_popups.html:338
+#: templates/_popups.html:348
 msgid "Add Multiple Datasets"
 msgstr ""
 
-#: templates/_popups.html:345 templates/_tree.html:74
+#: templates/_popups.html:355 templates/_tree.html:74
 msgid "Rename Dataset"
 msgstr ""
 
-#: templates/_popups.html:350 templates/_popups.html:361
+#: templates/_popups.html:360 templates/_popups.html:371
 #: templates/_tree.html:46
 msgid "Rename"
 msgstr ""
 
-#: templates/_popups.html:356
+#: templates/_popups.html:366
 msgid "Rename Axes"
 msgstr ""
 
-#: templates/_popups.html:367 templates/_tree.html:29
+#: templates/_popups.html:377 templates/_tree.html:29
 msgid "Image Info"
 msgstr ""
 
-#: templates/_popups.html:380
+#: templates/_popups.html:390
 msgid ""
 "Relabel the current page number with an alphanumeric string. Optionally, "
 "relabel all page numbers in the image based on the current page (only "
 "supports integer values)."
 msgstr ""
 
-#: templates/_popups.html:390
+#: templates/_popups.html:400
 msgid "Relabel"
 msgstr ""
 
-#: templates/_popups.html:391 templates/_sidebars.html:213
+#: templates/_popups.html:401 templates/_sidebars.html:213
 msgid "Reset"
 msgstr ""
 
-#: templates/_popups.html:392
+#: templates/_popups.html:402
 msgid "Reset All"
 msgstr ""
 
-#: templates/_popups.html:400 templates/_sidebars.html:84
+#: templates/_popups.html:410 templates/_sidebars.html:84
 msgid "Point Groups"
 msgstr ""
 
-#: templates/_popups.html:405
+#: templates/_popups.html:415
 msgid ""
 "Point groups are groups of related data points such as standard error or "
 "confidence intervals."
 msgstr ""
 
-#: templates/_popups.html:409
+#: templates/_popups.html:419
 msgid ""
 "To define a point group, enter a name in the text input below. Create "
 "additional point groups as necessary."
 msgstr ""
 
-#: templates/_popups.html:413
+#: templates/_popups.html:423
 msgid ""
 "E.g. Assume we have 3 point groups defined: Median, Standard error +1, "
 "and Standard error -1. Points would be entered in the order shown in the "
@@ -506,103 +526,103 @@ msgid ""
 "-1. The process would repeat for the next set of points."
 msgstr ""
 
-#: templates/_popups.html:428 templates/_strings.html:102
+#: templates/_popups.html:438 templates/_strings.html:102
 msgid "Group"
 msgstr ""
 
-#: templates/_popups.html:431 templates/_strings.html:104
+#: templates/_popups.html:441 templates/_strings.html:104
 msgid "Primary Group"
 msgstr ""
 
-#: templates/_popups.html:439
+#: templates/_popups.html:449
 msgid "Add New Group"
 msgstr ""
 
-#: templates/_popups.html:442 templates/_popups.html:555
+#: templates/_popups.html:452 templates/_popups.html:565
 msgid "Save"
 msgstr ""
 
-#: templates/_popups.html:448
+#: templates/_popups.html:458
 msgid "Select Axes Type"
 msgstr ""
 
-#: templates/_popups.html:452
+#: templates/_popups.html:462
 msgid "2D XY Axes"
 msgstr ""
 
-#: templates/_popups.html:453
+#: templates/_popups.html:463
 msgid "Bar Chart"
 msgstr ""
 
-#: templates/_popups.html:454
+#: templates/_popups.html:464
 msgid "Polar Diagram"
 msgstr ""
 
-#: templates/_popups.html:455
+#: templates/_popups.html:465
 msgid "Ternary Diagram"
 msgstr ""
 
-#: templates/_popups.html:456
+#: templates/_popups.html:466
 msgid "Map (Scale Bar)"
 msgstr ""
 
-#: templates/_popups.html:457 templates/_strings.html:77
+#: templates/_popups.html:467 templates/_strings.html:77
 #: templates/_strings.html:91 templates/_tree.html:27
 msgid "Image"
 msgstr ""
 
-#: templates/_popups.html:458
+#: templates/_popups.html:468
 msgid "Circular Chart Recorder"
 msgstr ""
 
-#: templates/_popups.html:466
+#: templates/_popups.html:476
 msgid ""
 "Click four known points on the axes in the <font color=\"red\">order "
 "shown in red</font>. Two on the X axis (X1, X2) and two on the Y axis "
 "(Y1, Y2)"
 msgstr ""
 
-#: templates/_popups.html:471
+#: templates/_popups.html:481
 msgid "Click on two known points (P1, P2) on the continuous axes along the bars"
 msgstr ""
 
-#: templates/_popups.html:476
+#: templates/_popups.html:486
 msgid "Click on the center, followed by two known points."
 msgstr ""
 
-#: templates/_popups.html:481
+#: templates/_popups.html:491
 msgid "Click on the two ends of the scale bar on the map."
 msgstr ""
 
-#: templates/_popups.html:486
+#: templates/_popups.html:496
 msgid "Click on the three corners in the order shown above."
 msgstr ""
 
-#: templates/_popups.html:498
+#: templates/_popups.html:508
 msgid "Click on five points on the chart axes as shown:"
 msgstr ""
 
-#: templates/_popups.html:501
+#: templates/_popups.html:511
 msgid ""
 "First three points at different radial positions but the same known time "
 "(T0)."
 msgstr ""
 
-#: templates/_popups.html:502
+#: templates/_popups.html:512
 msgid ""
 "Next two points on any times (T1, T2) but at the same radial position as "
 "R2."
 msgstr ""
 
-#: templates/_popups.html:511
+#: templates/_popups.html:521
 msgid "Calibrate"
 msgstr ""
 
-#: templates/_popups.html:520
+#: templates/_popups.html:530
 msgid "AI Assist (Experimental)"
 msgstr ""
 
-#: templates/_popups.html:521
+#: templates/_popups.html:531
 msgid ""
 "AI assist is an experimental feature that uses state-of-the-art "
 "multimodal AI models on your image to auto detect axes information and "
@@ -610,43 +630,43 @@ msgid ""
 "will be added soon."
 msgstr ""
 
-#: templates/_popups.html:522
+#: templates/_popups.html:532
 msgid "Click run to attempt auto-generating Axes and Datasets for your image."
 msgstr ""
 
-#: templates/_popups.html:524
+#: templates/_popups.html:534
 msgid "Quota used:"
 msgstr ""
 
-#: templates/_popups.html:535
+#: templates/_popups.html:545
 msgid "Custom X Values"
 msgstr ""
 
-#: templates/_popups.html:536
+#: templates/_popups.html:546
 msgid "Specify X values for data extraction, for example"
 msgstr ""
 
-#: templates/_popups.html:544
+#: templates/_popups.html:554
 msgid "Preferences"
 msgstr ""
 
-#: templates/_popups.html:546
+#: templates/_popups.html:556
 msgid "Language"
 msgstr ""
 
-#: templates/_popups.html:548
+#: templates/_popups.html:558
 msgid "English"
 msgstr ""
 
-#: templates/_popups.html:549
+#: templates/_popups.html:559
 msgid "Simplified Chinese"
 msgstr ""
 
-#: templates/_popups.html:553
+#: templates/_popups.html:563
 msgid "Note: You may need to hard-reload this page after saving changes"
 msgstr ""
 
-#: templates/_popups.html:553
+#: templates/_popups.html:563
 msgid "see how"
 msgstr ""
 
@@ -1307,10 +1327,6 @@ msgstr ""
 
 #: templates/_tree.html:87 templates/_tree.html:95 templates/_tree.html:104
 msgid "Clear All"
-msgstr ""
-
-#: templates/_tree.html:110
-msgid "Support WPD"
 msgstr ""
 
 #~ msgid "Press Enter key to complete the polygon"
@@ -2790,5 +2806,8 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Simplified Chinese"
+#~ msgstr ""
+
+#~ msgid "Support WPD"
 #~ msgstr ""
 

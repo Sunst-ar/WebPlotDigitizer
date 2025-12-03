@@ -183,12 +183,6 @@
     <p align="center">Copyright 2025 Automeris LLC, California, USA &lt;plots@automeris.io&gt;</p>
     <p align="center"><a href="https://automeris.io" target="_blank">https://automeris.io</a></p>
     <p>&nbsp;</p>
-    <p>Licenses:</p>
-    <ul>
-        <li>WebPlotDigitizer (frontend UI) is distributed under the <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank">GNU Affero General Public License Version 3.0</a>.</li>
-        <li>The AI Assist (server side backend) is proprietary software owned by Automeris LLC.</li>
-    </ul>
-    <p>&nbsp;</p>
     <p align="center"><input type="button" value="{{ _("Close") }}" onclick="wpd.popup.close('helpWindow');"></p>
 </div>
 
@@ -204,8 +198,14 @@
         <input type="button" value="{{ _("Download Project File (.tar)") }}" onclick="wpd.saveResume.downloadProject();" />
         <input type="button" value="{{ _("Cancel") }}" onclick="wpd.popup.close('export-json-window');" />
     </p>
+    <hr />
+    <p align="center">{{ _("Server Project ID") }}:
+        <input type="text" id="server-project-id-save" placeholder="{{ _('Enter project ID') }}" />
+    </p>
+    <p align="center">
+        <input type="button" value="{{ _("Save Project To Server") }}" onclick="wpd.serverProjects.saveToServer();" />
+    </p>
 </div>
-
 <!-- Import JSON -->
 <div id="import-json-window" class="popup" style="width:500px;">
     <div class="popupheading">{{ _("Import JSON/Project") }}</div>
@@ -218,6 +218,16 @@
         <input type="button" value="{{ _("Import") }}" onclick="wpd.saveResume.read();" />
         <input type="button" value="{{ _("Cancel") }}" onclick="wpd.popup.close('import-json-window');" />
     </p>
+    <hr />
+    <p>{{ _("Or load directly from the server:") }}</p>
+    <p align="center">
+        <input type="text" id="server-project-id-load" list="server-project-id-options" placeholder="{{ _('Enter project ID') }}" />
+    </p>
+    <p align="center">
+        <input type="button" value="{{ _("Refresh List") }}" onclick="wpd.serverProjects.refreshProjectList();" />
+        <input type="button" value="{{ _("Load From Server") }}" onclick="wpd.serverProjects.loadFromServer();" />
+    </p>
+    <datalist id="server-project-id-options"></datalist>
 </div>
 
 <!-- Adjust Data Points Keyboard Shortcuts -->

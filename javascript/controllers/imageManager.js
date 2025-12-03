@@ -43,6 +43,9 @@ wpd.imageManager = (function() {
     }
 
     function loadFromFile(imageFile, resumedProject) {
+        // 新增：赋值图片名
+        wpd.imageManager.currentImageName = imageFile.name;
+
         return new Promise((resolve, reject) => {
             if (imageFile.type.match("image.*")) {
                 wpd.busyNote.show();
@@ -117,6 +120,7 @@ wpd.imageManager = (function() {
             width: imageData.width,
             height: imageData.height
         };
+        wpd.imageManager.currentImageName = image.name;
     }
 
     function getImageInfo() {

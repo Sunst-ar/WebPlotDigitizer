@@ -426,3 +426,9 @@ wpd.FileManager = class {
         });
     }
 };
+function showSaveProjectWindow() {
+    let imgName = wpd.imageManager.currentImageName || "unknown";
+    imgName = imgName.replace(/\.[^/.]+$/, "");
+    document.getElementById("project-name-input").value = "mark_" + imgName;
+    document.getElementById("export-json-window").style.display = "block";
+}

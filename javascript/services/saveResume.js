@@ -25,10 +25,16 @@ wpd.saveResume = (function() {
 
     function save() {
         wpd.popup.show('export-json-window');
+        if (wpd.serverProjects && typeof wpd.serverProjects.syncInputs === "function") {
+            wpd.serverProjects.syncInputs();
+        }
     }
 
     function load() {
         wpd.popup.show('import-json-window');
+        if (wpd.serverProjects && typeof wpd.serverProjects.syncInputs === "function") {
+            wpd.serverProjects.syncInputs();
+        }
     }
 
     function resumeFromJSON(json_data) {
@@ -41,8 +47,33 @@ wpd.saveResume = (function() {
     function generateJSON() {
         const plotData = wpd.appData.getPlotData();
         const metadata = wpd.appData.getFileManager().getMetadata();
-        return JSON.stringify(plotData.serialize(metadata));
+        let jsonObj = plotData.serialize(metadata);
+
+        // 构建dataset对象
+        if (Array.isArray(jsonObj.datasetColl)) {
+            let dataset = {};
+            jsonObj.datasetColl.forEach(ds => {
+                if (ds && ds.name && Array.isArray(ds.data)) {
+                    // 复制data并去除每个点的value属性
+                    let dataWithoutValue = ds.data.map(pt => {
+                        let { value, ...rest } = pt;
+                        return rest;
+                    });
+                    dataset[ds.name] = dataWithoutValue;
+                }
+            });
+            jsonObj.dataset = dataset;
+        }
+
+        return JSON.stringify(jsonObj);
     }
+
+
+    // function generateJSON() {
+    //     const plotData = wpd.appData.getPlotData();
+    //     const metadata = wpd.appData.getFileManager().getMetadata();
+    //     return JSON.stringify(plotData.serialize(metadata));
+    // }
 
     function _loadMetadata(metadata) {
         let data = {};
@@ -65,24 +96,36 @@ wpd.saveResume = (function() {
         wpd.popup.close('export-json-window');
     }
 
-    function _writeAndDownloadTar(projectName, json, imageFiles, imageFileNames) {
-        // projectInfo
-        let projectInfo =
-            JSON.stringify({
-                'version': [4, 0],
-                'json': 'wpd.json',
-                'images': imageFileNames
-            });
-
-        // generate project file
-        let tarWriter = new tarball.TarWriter();
+    function _createTarWriter(projectName, json, imageFiles, imageFileNames, options = {}) {
+        const projectInfoObj = {
+            version: [4, 0],
+            json: 'wpd.json',
+            images: imageFileNames
+        };
+        if (options.serverProjectId) {
+            projectInfoObj.serverProjectId = options.serverProjectId;
+        }
+        const projectInfo = JSON.stringify(projectInfoObj);
+        const tarWriter = new tarball.TarWriter();
         tarWriter.addFolder(projectName + '/');
         tarWriter.addTextFile(projectName + '/info.json', projectInfo);
         tarWriter.addTextFile(projectName + '/wpd.json', json);
         for (let i = 0; i < imageFiles.length; i++) {
             tarWriter.addFile(projectName + '/' + imageFileNames[i], imageFiles[i]);
         }
-        return tarWriter.download(projectName + '.tar');
+        return tarWriter;
+    }
+
+    function buildProjectTarBlob(projectName, serverProjectId) {
+        const safeName = stripIllegalCharacters(projectName || "wpd_project");
+        const json = generateJSON();
+        return wpd.graphicsWidget.getImageFiles().then(imageFiles => {
+            const imageFileNames = imageFiles.map(file => file.name);
+            const tarWriter = _createTarWriter(safeName, json, imageFiles, imageFileNames, {
+                serverProjectId: serverProjectId || null
+            });
+            return tarWriter.writeBlob();
+        });
     }
 
     function downloadProject() {
@@ -90,18 +133,26 @@ wpd.saveResume = (function() {
         const projectName =
             stripIllegalCharacters(document.getElementById('project-name-input').value);
 
-        // get JSON
-        const json = generateJSON();
-
-        // get images, write everything to a tar, and initiate download
+        const serverProjectId = (wpd.serverProjects &&
+            typeof wpd.serverProjects.getCurrentProjectId === "function")
+            ? wpd.serverProjects.getCurrentProjectId()
+            : null;
         wpd.busyNote.show();
-        wpd.graphicsWidget.getImageFiles().then(imageFiles => {
-            const imageFileNames = imageFiles.map(file => file.name);
-            _writeAndDownloadTar(projectName, json, imageFiles, imageFileNames).then(
-                wpd.busyNote.close()
-            );
+        buildProjectTarBlob(projectName, serverProjectId).then((blob) => {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = projectName + ".tar";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).catch((err) => {
+            console.error(err);
+            wpd.messagePopup.show(wpd.gettext("invalid-project"),
+                wpd.gettext("invalid-project-msg"));
+        }).finally(() => {
+            wpd.busyNote.close();
+            wpd.popup.close('export-json-window');
         });
-        wpd.popup.close('export-json-window');
     }
 
     function readJSONFileOnly(jsonFile) {
@@ -120,15 +171,34 @@ wpd.saveResume = (function() {
         fileReader.readAsText(jsonFile);
     }
 
-    function readProjectFile(file) {
+    function readProjectFile(file, options = {}) {
         wpd.busyNote.show();
         var tarReader = new tarball.TarReader();
-        tarReader.readFile(file).then(
+        return tarReader.readFile(file).then(
             function(fileInfo) {
                 wpd.busyNote.close();
                 const infoIndex = fileInfo.findIndex(info => info.name.endsWith('/info.json'));
                 if (infoIndex >= 0) {
                     const projectName = fileInfo[infoIndex].name.replace('/info.json', '');
+                    let storedProjectId = null;
+                    try {
+                        const infoMetadata = JSON.parse(tarReader.getTextFile(projectName + '/info.json'));
+                        if (infoMetadata && typeof infoMetadata.serverProjectId === "string") {
+                            const trimmedId = infoMetadata.serverProjectId.trim();
+                            if (trimmedId.length > 0) {
+                                storedProjectId = trimmedId;
+                            }
+                        }
+                    } catch (err) {
+                        console.warn("Unable to parse project info metadata:", err);
+                    }
+                    let overrideProjectId = null;
+                    if (options && typeof options.projectIdOverride === "string") {
+                        overrideProjectId = options.projectIdOverride.trim();
+                        if (overrideProjectId === "") {
+                            overrideProjectId = null;
+                        }
+                    }
 
                     let wpdimages = [];
                     fileInfo.filter((info) => {
@@ -150,16 +220,25 @@ wpd.saveResume = (function() {
 
                     wpd.imageManager.initializeFileManager(wpdimages);
                     wpd.imageManager.loadFromFile(wpdimages[0], true).then(() => {
+                        const projectNameInput = document.getElementById('project-name-input');
+                        const effectiveProjectId = overrideProjectId || storedProjectId || projectName;
+                        if (projectNameInput) {
+                            projectNameInput.value = effectiveProjectId;
+                        }
+                        if (wpd.serverProjects && typeof wpd.serverProjects.setCurrentProjectId === "function") {
+                            wpd.serverProjects.setCurrentProjectId(effectiveProjectId);
+                        }
                         resumeFromJSON(wpdjson);
                         wpd.tree.refresh();
-                        wpd.messagePopup.show(wpd.gettext('import-json'),
-                            wpd.gettext('json-data-loaded'));
-                        afterProjectLoaded();
-                    });
+                            wpd.messagePopup.show(wpd.gettext('import-json'),
+                                wpd.gettext('json-data-loaded'));
+                            afterProjectLoaded();
+                        });
                 }
             },
             function(err) {
                 console.log(err);
+                wpd.busyNote.close();
             });
     }
 
@@ -197,6 +276,11 @@ wpd.saveResume = (function() {
     }
 
     function loadCloudProject(projectId) {
+        if (wpd.serverProjects && typeof wpd.serverProjects.loadProjectById === "function") {
+            wpd.serverProjects.setCurrentProjectId(projectId);
+            wpd.serverProjects.loadProjectById(projectId);
+            return;
+        }
         let cloudProject = new wpd.CloudProject(projectId);
         cloudProject.download().then(
             (projectFiles) => {
@@ -235,6 +319,7 @@ wpd.saveResume = (function() {
         read: read,
         readProjectFile: readProjectFile,
         loadCloudProject: loadCloudProject,
-        updateCloudProject: updateCloudProject
+        updateCloudProject: updateCloudProject,
+        buildProjectTarBlob: buildProjectTarBlob
     };
 })();

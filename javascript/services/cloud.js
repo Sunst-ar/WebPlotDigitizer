@@ -52,14 +52,15 @@ wpd.isUserLoggedIn = function() {
 }
 
 // check if user is logged in on-load
-if (!wpd.isOffline() && !wpd.isLocalhost()) {
-    wpd.isUserLoggedIn().then(() => {
-        console.log("logged in");
-    }, (err) => {
-        console.log(err);
-        window.location = "/login";
-    });
-}
+// 注释掉以下逻辑，避免跳转到 /login
+// if (!wpd.isOffline() && !wpd.isLocalhost()) {
+//     wpd.isUserLoggedIn().then(() => {
+//         console.log("logged in");
+//     }, (err) => {
+//         console.log(err);
+//         window.location = "/login";
+//     });
+// }
 
 wpd.getQuotaLimits = function() {
     return new Promise((resolve, reject) => {
